@@ -2,7 +2,7 @@
 
 If you wish to log in without sending your password, either because you log in using Google/Facebook/Apple, or you simply  don't want to risk it, you can login with your cookies instead, as that's all the bot needs to fetch your daily shop.  
 
-That being said, your cookies can still be used to log into your account just like your password, both in-game and on the website, and in some ways they are less secure because they bypass [2FA](https://support-leagueoflegends.riotgames.com/hc/en-us/articles/360010367273-Two-factor-authentication-FAQ).  
+That being said, your cookies can still be used to log into your account just like your password, both in-game and on the website, and in some ways they are less secure because they bypass [2FA](https://www.riotgames.com/en/news/multi-factor-authentication-has-arrived).  
 
 Overall, be careful what you do with them.
 
