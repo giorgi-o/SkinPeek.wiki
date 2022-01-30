@@ -8,11 +8,13 @@ Overall, be careful what you do with them.
 
 ## How to get your Riot cookies
 
-Go to [account.riotgames.com](https://account.riotgames.com/) and make sure you are logged in on your browser of choice (although I'll use Chrome screenshots here).
+This guide uses Chrome, but should work on any browser that has some form of devtools (except Firefox, because it doesn't show your whole cookies if they are too long).
+
+First, go to [account.riotgames.com](https://account.riotgames.com/) and make sure you are logged in.
 
 Then:
 
-1. Open a new tab and press `F12` (or `Ctrl+Shift+I`) to open the devtools, and head to the `Network` tab on the top right.
+1. Open a new tab and press `F12` (or `Ctrl+Shift+I`/`⌥⌘I`) to open the devtools, and head to the `Network` tab on the top right.
 2. With the Network tab open, open the following link on that tab: `https://auth.riotgames.com/`
 3. A new network request should appear called `auth.riotgames.com` in the Network tab, click on it.
 
