@@ -132,7 +132,11 @@ Then, open a command line, and type the following command:
 git clone https://github.com/giorgi-o/SkinPeek
 ```
 
-It should automatically download the bot into a new folder. Transfer the `config.json` and `data` folder from where the bot used to be. Then you should be able to use `!update` just like any other discord command.
+It should automatically download the bot into a new folder. Transfer the `config.json` and `data` folder from where the bot used to be.
+
+To launch the bot, either use the SkinPeek.sh/SkinPeek.bat scripts, or (recommended) use the [pm2](https://pm2.io/). This is to ensure that when the bot stops, it's automatically restarted.
+
+Then you should be able to use `!update` just like any other admin command.
 
 Note that due to how git works, if you change any of the bot's code, git will refuse to update the bot.
 
