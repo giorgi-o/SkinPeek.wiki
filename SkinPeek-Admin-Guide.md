@@ -134,7 +134,7 @@ git clone https://github.com/giorgi-o/SkinPeek
 
 It should automatically download the bot into a new folder. Transfer the `config.json` and `data` folder from where the bot used to be.
 
-To launch the bot, either use the SkinPeek.sh/SkinPeek.bat scripts, or (recommended) use the [pm2](https://pm2.io/). This is to ensure that when the bot stops, it's automatically restarted.
+To launch the bot, either use the SkinPeek.sh/SkinPeek.bat scripts, or (recommended) use [pm2](https://pm2.io/). This is to ensure that when the bot stops, it's automatically restarted.
 
 Then you should be able to use `!update` just like any other admin command.
 
@@ -142,7 +142,7 @@ Note that due to how git works, if you change any of the bot's code, git will re
 
 ## Cloudflare error 403/1020
 
-Last we heard, Riot had a problem with many people trying to crack Riot accounts. They do this by getting a list of passwords that got leaked from another website, and trying all those usernames/passwords on riotgames.com, hoping that people reused the same password on multiple websites.
+Last we heard, Riot had a problem with many people trying to crack Riot accounts. These prople do this by getting a list of passwords that got leaked from another website, and trying all those usernames/passwords on riotgames.com, hoping that people reused the same password on multiple websites.
 
 So, they implemented a Cloudflare firewall to try and stop these account crackers by preventing them from logging in if Riot thinks that they are an account cracker. If Riot thinks that someone is not logging in from the official website or the Riot client, it will send them Cloudflare error 1020.
 
