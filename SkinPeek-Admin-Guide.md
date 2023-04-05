@@ -33,7 +33,7 @@ On mobile, the embed image is cropped down to a square, and you can't see the wh
 
 * `useEmojisFromServer`: Server ID. When looking for an emoji to use (skin rarity & VP icon), look in this server first.
 
-If you use `/shop` in server A, the bot will first look for the emoji in that server. Then, if this option is set, it will look in that server.  Otherwise, it will go through all the servers it's in to find one usable emoji. If it's not available anywhere, it will try to create the emoji in server A. And if it can't, it just won't use any emojis.  
+If you use `/shop`, the bot will first look for the emoji in the server where the command is used. Then, if this option is set, it will look in the server with this ID.  Otherwise, it will go through all the servers it's in to find one usable emoji. If it's not available anywhere, it will try to create the emoji. And if it can't, it just won't use any emojis.  
 **Note:** Discord bots can use external emojis without having to pay for Nitro btw.
 
 * `refreshSkins`: Cron syntax describing when to check for alerts.
