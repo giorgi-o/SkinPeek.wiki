@@ -96,8 +96,8 @@ You should set the `ownerId` in `config.json` to your discord ID first, otherwis
 `ownerId` can be the ID of a user, a role (everyone with that role) or a guild (any message in that guild).
 You can put multiple IDs separated by a comma: `123456789,987654321`.
 
-Admin commands are used by sending a message that starts with `!`, for example `!config`, in any channel that the bot can see.
-With Discord recently changing message content to become a privileged intent, the bot can only receive messages that it is tagged in. So if your bot is verified, you will need to tag your bot before every admin command like this: `@bot !config ...`.
+Admin commands are used by sending a message that starts with `@bot !`, for example `@bot !config`, in any channel that the bot can see.
+With Discord recently changing message content to become a privileged intent, the bot can only receive messages that it is tagged in. So even if you enabled "message content" in the dev panel, you will need to @mention your bot before every admin command.
 
 Here is the list of admin commands:
 
