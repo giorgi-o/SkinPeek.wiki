@@ -54,7 +54,7 @@ If we assume that someone's daily shop, bundles and night market will not change
 **Note:** Valorant returns your daily shop, bundles and night market all in the same request. So if someone does `/nightmarket` then `/shop`, it will only have to fetch it once if shop cache is turned on. Checking for someone's alerts will also add their shop to cache.  
 Also fun fact, did you know that bundles expire at 9PM UTC instead of midnight? Well now you know I guess.
 
-* `useLoginQueue`, `loginQueue`, `loginRetryTimeout`: Read about these in the shop queue part down below.
+* `useLoginQueue`, `loginQueue`, `loginRetryTimeout`: Read about these in the auth queue part down below.
 * `authFailureStrikes`: How many times to fail to authenticate before giving up on checking alerts.
 
 Imagine someone uses the bot only a couple of times, and then doesn't delete their account. If they change their password later on, their cookies will be invalidated, but the bot doesn't know that yet. Then once the bot tries to check for alerts for that user, it will fail. By default, the bot will only accept 2 failures before labelling the cookies as invalid and skipping alerts checking for them.
@@ -68,9 +68,8 @@ If too many accounts try to authenticate in a short amount of time, Riot will ra
 I don't know how many requests per minute it takes to get rate limited, and Riot will only sometimes tell the bot how long the rate limit lasts.  
 When there's no info on how long the bot is blocked for, the bot will wait 60 seconds by default. That's what `rateLimitBackoff` is for.  
 Sometimes, Riot servers will tell the bot that it's rate limited for an hour, but silently unblocks the bot sooner than that. So by default, if the bot is told to wait more than 10 minutes, it will actually only wait 10 minutes. That's what `rateLimitCap` is for.  
-If you find yourself getting rate limited a lot, try turning on the auth and shop queues.  
+If you find yourself getting rate limited a lot, try turning on the auth queue.  
 
-* `useShopQueue`, `shopQueue`: Read about these in the auth queue part down below.
 * `useMultiqueue`: Read about this in the sharding part down below.
 * `storePasswords`: Store people's usernames/passwords instead of cookies.
 
@@ -154,15 +153,15 @@ So if you get 1020'd, here's what you can do:
 * Update the bot. If you haven't updated in a while, now's the time. I probably already fixed it in the latest update.
 * Wait for an update. If everyone is affected, you can be sure that the community is hard at work trying to find another bypass.
 
-## Login and Shop queue
+## Login queue
 
-The login and shop queues are a way to try and reduce the bot getting rate limited by only fetching someone's auth or shop every X seconds. By default it's 2 seconds for the auth queue, and 1 second for the shop queue.
+The login queue is a way to try and reduce the bot getting rate limited by only fetching someone's auth every X seconds (2s by default).
 
-This means that if you turned on the auth queue, and two people try and authenticate at the same time, it will process one, wait two seconds, and then process the other. Same for the shop queue.
+This means that if you turned on the auth queue, and two people try and authenticate at the same time, it will process one, wait two seconds, and then process the other.
 
-If your bot is a small bot used by only a handful of people, there's no point in enabling the queues, since all they will do is add an unnecessary delay. However, if you are hosting a large bot, and you get rate limited often, I recommend you turn them on.
+If your bot is a small bot used by only a handful of people, there's no point in enabling the queue, since all they will do is add an unnecessary delay. However, if you are hosting a large bot, and you get rate limited often, I recommend you turn it on.
 
-If you still get rate limited with the auth and shop queues on, try increasing the seconds in `loginQueue` and `shopQueue`.
+If you still get rate limited with the auth queue on, try increasing the seconds in `loginQueue`.
 
 ## VPS recommendation
 
@@ -211,9 +210,9 @@ You will see that every log message will have a number before it, this indicates
 
 *(multiqueue is still in beta. at the moment it seems to not work under pressure. enable it if you're feeling ballsy, and keep an eye on it.)*
 
-One problem with sharding is that the auth/shop queues don't work across shards. So if, on every shard, someone does /shop at the exact same time, the bot might get rate limited, and there's nothing it can do about it.
+One problem with sharding is that the auth queue doesn't work across shards. So if, on every shard, someone does /shop at the exact same time, the bot might get rate limited, and there's nothing it can do about it.
 
-Introducing, multiqueue. Multiqueue is a system where all auth and shop operations are done on shard 0. This way, shard 0 can handle the login and shop queues, and prevent the bot from getting rate limited.
+Introducing, multiqueue. Multiqueue is a system where all auth operations are done on shard 0. This way, shard 0 can handle the login queue, and prevent the bot from getting rate limited.
 
 ## Get in touch!
 
