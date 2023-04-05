@@ -214,7 +214,5 @@ One problem with sharding is that the auth queue doesn't work across shards. So 
 
 Introducing, multiqueue. Multiqueue is a system where all auth operations are done on shard 0. This way, shard 0 can handle the login queue, and prevent the bot from getting rate limited.
 
-## Get in touch!
-
-If you're hosting an instance of the bot with many (1000+) users, don't hesitate to contact me on discord! I want to add a list of public bots to the readme at some point, plus if you have some questions about the bot, I can probably answer them.
+# Hope you enjoy using the bot! 😊
 
