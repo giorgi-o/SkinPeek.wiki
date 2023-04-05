@@ -125,7 +125,7 @@ This is useful to be able to update the bot with a simple command, although it r
 
 First, download and install git. On windows, it's [here](https://gitforwindows.org/).
 
-Then, open a command line, and type the following command:
+Then, open a command line in a new folder, and type the following command:
 
 ```bash
 git clone https://github.com/giorgi-o/SkinPeek
