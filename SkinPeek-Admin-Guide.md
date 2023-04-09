@@ -1,4 +1,108 @@
-This is a more-or-less comprehensive guide to all the features I've added to make hosting and managing the bot easier.
+This is a more-or-less complete overview of all the tricks, features and useful info for hosting the bot.
+
+
+## Which VPS should I use?
+
+If you want the bot to run 24/7, you might want to host it on a VPS. But which one?
+
+The truth is that the bot is quite optimised, so it doesn't use many resources if it's not used by many people. As a rule of thumb, it only needs ~30MB of RAM to start up, and then about ~125MB for every 1k servers it's in. That means that you can't really go wrong with any VPS. It comes down to which hosting company you trust the most, and has the most features.
+
+As to which VPS provider you should use, here is the list of recommendations from both the discord.js and discord.py servers:
+
+> **Discord.js list of affordable hosting providers:**  
+• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD  
+• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
+• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
+• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD  
+• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD  
+• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD  
+• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively  
+• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD  
+• [GitHub education](https://education.github.com/pack) Free credit and other offers for students  
+• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students  
+• [Google Cloud](https://cloud.google.com/free) free tier  
+
+> **Discord.py:** Need to run your bot 24/7? Get a cheap VPS.  
+• https://www.scaleway.com/ EU  
+• https://www.time4vps.eu/ Lithuania.  
+• https://www.digitalocean.com/ US  
+• https://www.vultr.com/ US  
+• https://www.ovh.co.uk/ EU/Canada  
+• https://www.hetzner.com/ Germany/US  
+• Self-hosting: Any computer.  
+• Free hosting: Heroku dead 🦀  
+• Kinda free: GCP, AWS have one year free micros.  
+
+
+## Admin commands
+
+You can use these admin commands to manage the bot from any discord channel.
+
+You should first set the `ownerId` in `config.json` to your discord ID, otherwise anyone can use these commands.  
+`ownerId` can be the ID of:  
+- a user  
+- a role (everyone with that role)  
+- a guild (any message in that guild)  
+
+You can also put multiple IDs separated by a comma, if you want multiple admins for example: `123456789,987654321`.  
+**Note:** Your user ID looks something like `316978243716775947`. It is **not** your `username#1234`. Look it up if you're confused.
+
+Admin commands are used by sending a message that starts with `@bot !`, for example `@bot !config`, in any channel that the bot can see.
+With Discord recently changing message content to become a privileged intent, the bot can only receive messages that it is tagged in. So even if you enabled "message content" in the dev panel, you will need to @mention your bot before every admin command.
+
+Here is the list of admin commands:
+
+* `!deploy`: refresh/update the bot's list of commands on Discord. The bot *should* do this automatically, but if the command list is corrupted somehow, you can do it just in case.
+used to tell discord what slash commands the bot has. You can either deploy in just one guild or to all guilds with `!deploy guild` and `!deploy global`.
+* `!undeploy`: remove all slash commands from the bot. You'll need to deploy again if you want to use the bot. Useful if you deployed both in a guild and globally, and you see every command twice.
+
+* `!config [name] [value]`: change an option in `config.json`. Most configs will change immediately, but `config.json` won't be saved and any scheduled cron tasks won't be rescheduled until you do `!config reload`.
+* `!config reload`: see above.
+* `!config load`: If you manually changed `config.json`, use this to read the config from disk again. Also useful if you changed some values with !config by mistake and want to undo your changes.
+* `!config read`: Reads and sends you the contents of `config.json` on discord.
+
+* `!message [message]`: (not recommended) send a message to all guilds the bot is in.
+
+For each guild, the bot will look for the channel with the most alerts. If a guild has no alerts set up, it will not send a message there, since they're probably not using the bot.
+I don't recommend you use this, especially if the bot is in many servers. The bot will lock up while it goes through everyone's alerts and sends a message to all the guilds. Doesn't work with sharding enabled.
+
+* `!status [status]`: change the bot's status in `/info`.
+* `!forcealerts`: manually trigger checking for everyone's alerts. Useful if you disabled automatic checking, or the bot wasn't on at midnight UTC. 
+* `!stop skinpeek`: immediately stop and shut down the bot.
+* `!update`: auto-update the bot to the latest version. Only works if you set it up correctly, read more about it below.
+
+
+## Auto updating the bot using `!update`
+
+This is useful to be able to update the bot with a simple command, although it requires you to have cloned the repo using git.
+
+First, download and install git. On windows, it's [here](https://gitforwindows.org/).
+
+Then, open a command line in a new folder, and type the following command:
+
+```bash
+git clone https://github.com/giorgi-o/SkinPeek
+```
+
+It should automatically download the bot into a new folder. Transfer the `config.json` and `data` folder from where the bot used to be.
+
+To launch the bot, either use the SkinPeek.sh/SkinPeek.bat scripts, or (recommended) use [pm2](https://pm2.io/). This is to ensure that when the bot stops, it's automatically restarted.
+
+Then you should be able to use `!update` just like any other admin command.
+
+Note that due to how git works, if you change any of the bot's code, git will refuse to update the bot.
+
+
+## Which files should I keep when transferring/updating the bot?
+
+When transferring the bot to a new version or to a different PC/VPS, these are the files you might want to copy over:
+
+- `config.json`: the bot's config
+- `data/users` folder: all user data, cookies, alerts, settings, etc.
+- `data/stats.json`: shop stats i.e. how many times each weapon appeared in the shop in the past 14 days. Can keep it for /stats command, but entirely optional.
+- `data/shopCache` folder: contains everyone's shop for today, no need to keep it.
+- `data/skins.json`: skin data (names, images prices...). No need to keep it, it will be redownloaded if it's not there (or if there's a val update).
+
 
 ## config.json
 
@@ -10,11 +114,21 @@ First, I need to explain cron syntax.
 
 Cron comes from Unix-like OSs (Linux, Mac & others). It's a way of making a task repeat regularly. So for example, if you wanted to do something every day at 2:15PM, or every 45 minutes, or every 3 hours but only on the 5th day of the month, you would use cron. And cron syntax is a simple way of describing when/how often you want your task to run.
 
-If you're not familiar with cron, you can probably just google `cron every day at 2PM` or whatever you want. And you can use [crontab.guru](https://crontab.guru/) to double check your expressions.
+The bot uses cron for anything it needs to do repeatly, for example:
+- check for alerts (every day at 00:10 GMT)
+- check for valorant updates (every 15mins)
+- update the user-agent to bypass Cloudflare firewall (every 15mins)
+- send the bot logs to a discord text channel (every 10s)
+and anything else I may add later on.  
+If you want to change when/how often these happen, you should understand how cron syntax works.
+
+There are many cron tutorials online. However, if you're not familiar with cron, you can probably just google `cron every day at 2PM` or whatever you want. And you can use [crontab.guru](https://crontab.guru/) to double check your expressions.
 
 Now for the tricky bit. The bot uses [node-cron](https://github.com/node-cron/node-cron) to schedule the tasks. Any cron expression will work as intended, but it's got another trick up it's sleeve: seconds. With normal cron, you can only specify minutes. Node-cron lets you add an extra part at the front to specify seconds as well.
 
 If a cron expression has 5 "parts", it's a normal cron expression. If it has 6 parts, it's a node-cron expression, and the first part is seconds, the second is minutes, etc. I'm pointing this out because if you paste any of the cron expressions in the default `config.json` into crontab.guru, it won't work because that website doesn't understand seconds.
+
+To recap: any normal cron expression will work fine. But, if you want to use seconds too, you can (even though you can't using standard cron).
 
 ### The option list
 
@@ -45,7 +159,7 @@ By default the bot checks at 15 seconds after midnight UTC.
 * `updateUserAgent`: How often to check for a new Riot Client user-agent, helps prevent cloudflare error 1020 (see below). Every 15mins by default.
 * `delayBetweenAlerts`: How much time in milliseconds to wait between each person while checking alerts. Defaults to 0.5s.
 * `emojiCacheExpiration`: The bot fetches a server's emoji list, and keeps it in memory for this much time. Defaults to 10s.
-* `loadoutCacheExpiration`: Only update someone's skin collection this often at most. Defaults to 10mins.
+* `loadoutCacheExpiration`: Only update someone's skin collection this often at most. Defaults to 10s.
 * `alertsPerPage`: When using `/alerts`, how many to display on one page. Watch out, discord doesn't allow more than 25 embed fields.
 
 * `useShopCache`: Whether to use shop cache.
@@ -88,56 +202,36 @@ I don't think I need to tell you that this is a bad idea. Passwords are not stor
 * `logFrequency`: How often to send the logs. Defaults to every 10 seconds.
 * `logUrls`: For debugging. Log every URL the bot sends a request to.
 
-## Admin commands
 
-You can use these admin commands to manage the bot from any discord channel.
+## Sharding
 
-You should set the `ownerId` in `config.json` to your discord ID first, otherwise anyone can use these commands.
-`ownerId` can be the ID of a user, a role (everyone with that role) or a guild (any message in that guild).
-You can put multiple IDs separated by a comma: `123456789,987654321`.
+If your bot gets added to 2500 servers, discord won't let you start it without sharding. Sharding is basically a way of splitting up a discord bot into multiple processes to make it more efficient. Discord says you should enable sharding as soon as 2000 servers.
 
-Admin commands are used by sending a message that starts with `@bot !`, for example `@bot !config`, in any channel that the bot can see.
-With Discord recently changing message content to become a privileged intent, the bot can only receive messages that it is tagged in. So even if you enabled "message content" in the dev panel, you will need to @mention your bot before every admin command.
+**However**, I recommend you leave sharding off for bots in less than 1000 severs, and definitely for those in less than 500. All it will do is use extra ram for nothing, and make any cross-shard operation take slightly longer.
 
-Here is the list of admin commands:
+To use sharding, you launch the bot using `sharding.js` instead of `SkinPeek.js`... and that's it. The bot should automatically take care of the rest.
 
-* `!deploy`: used to tell discord what slash commands the bot has. You can either deploy in just one guild or to all guilds with `!deploy guild` and `!deploy global`.
-* `!undeploy`: remove all slash commands from the bot. You'll need to deploy again if you want to use the bot. Useful if you deployed both in a guild and globally, and you see every command twice.
+You will see that every log message will have a number before it, this indicates the shard number that the log is coming from.
 
-* `!config [name] [value]`: change an option in `config.json`. Most configs will change immediately, but `config.json` won't be saved and any scheduled cron tasks won't be rescheduled until you do `!config reload`.
-* `!config reload`: see above.
-* `!config load`: If you manually changed `config.json`, use this to read the config from disk again. Also useful if you changed some values with !config by mistake and want to undo your changes.
-* `!config read`: Reads and sends you the contents of `config.json` on discord.
+### Multiqueue
 
-* `!message [message]`: (not recommended) send a message to all guilds the bot is in.
+*(multiqueue is still in beta. at the moment it seems to not work under pressure. enable it if you're feeling confident, and keep an eye on it.)*
 
-For each guild, the bot will look for the channel with the most alerts. If a guild has no alerts set up, it will not send a message there, since they're probably not using the bot.
-I don't recommend you use this, especially if the bot is in many servers. The bot will lock up while it goes through everyone's alerts and sends a message to all the guilds. Doesn't work with sharding enabled.
+One problem with sharding is that the auth queue doesn't work across shards. So if, on every shard, someone does /shop at the exact same time, the bot might get rate limited, and there's nothing it can do about it.
 
-* `!status [status]`: change the bot's status in `/info`.
-* `!forcealerts`: manually trigger checking for everyone's alerts. Useful if you disabled automatic checking, or the bot wasn't on at midnight UTC. 
-* `!stop skinpeek`: immediately stop and shut down the bot.
-* `!update`: auto-update the bot to the latest version. Only works if you set it up correctly, read more about it below.
+Introducing, multiqueue. Multiqueue is a system where all auth operations are done on shard 0. This way, shard 0 can handle the login queue, and prevent the bot from getting rate limited.
 
-## Auto updating the bot using `!update`
 
-This is useful to be able to update the bot with a simple command, although it requires you to have cloned the repo using git.
+## Login queue
 
-First, download and install git. On windows, it's [here](https://gitforwindows.org/).
+The login queue is a way to try and reduce the bot getting rate limited by only fetching someone's auth every X seconds (2s by default).
 
-Then, open a command line in a new folder, and type the following command:
+This means that if you turned on the auth queue, and two people try and authenticate at the same time, it will process one, wait two seconds, and then process the other.
 
-```bash
-git clone https://github.com/giorgi-o/SkinPeek
-```
+If your bot is a small bot used by only a handful of people, there's no point in enabling the queue, since all they will do is add an unnecessary delay. However, if you are hosting a large bot, and you get rate limited often, I recommend you turn it on.
 
-It should automatically download the bot into a new folder. Transfer the `config.json` and `data` folder from where the bot used to be.
+If you still get rate limited with the auth queue on, try increasing the seconds in `loginQueue`.
 
-To launch the bot, either use the SkinPeek.sh/SkinPeek.bat scripts, or (recommended) use [pm2](https://pm2.io/). This is to ensure that when the bot stops, it's automatically restarted.
-
-Then you should be able to use `!update` just like any other admin command.
-
-Note that due to how git works, if you change any of the bot's code, git will refuse to update the bot.
 
 ## Cloudflare error 403/1020
 
@@ -152,67 +246,6 @@ So if you get 1020'd, here's what you can do:
 * Restart the bot. The bot now automatically tries to fetch the latest user-agent when starting up, and refreshes it every 15 minutes.
 * Update the bot. If you haven't updated in a while, now's the time. I probably already fixed it in the latest update.
 * Wait for an update. If everyone is affected, you can be sure that the community is hard at work trying to find another bypass.
-
-## Login queue
-
-The login queue is a way to try and reduce the bot getting rate limited by only fetching someone's auth every X seconds (2s by default).
-
-This means that if you turned on the auth queue, and two people try and authenticate at the same time, it will process one, wait two seconds, and then process the other.
-
-If your bot is a small bot used by only a handful of people, there's no point in enabling the queue, since all they will do is add an unnecessary delay. However, if you are hosting a large bot, and you get rate limited often, I recommend you turn it on.
-
-If you still get rate limited with the auth queue on, try increasing the seconds in `loginQueue`.
-
-## VPS recommendation
-
-Many people have asked me which VPS I recommend to host the bot on.
-
-The truth is that the bot is quite optimised, so it doesn't use many resources if it's not used by many people, so there isn't a wrong option per se. It comes down to which VPS provider you trust the most, and has the most features.
-
-As to which VPS provider you should use, here is the list of recommendations from both the discord.js and discord.py servers:
-
-Discord.js list of affordable hosting providers:  
-• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD  
-• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
-• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
-• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD  
-• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD  
-• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD  
-• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively  
-• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD  
-• [GitHub education](https://education.github.com/pack) Free credit and other offers for students  
-• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students  
-• [Google Cloud](https://cloud.google.com/free) free tier  
-
-Discord.py: Need to run your bot 24/7? Get a cheap VPS.  
-https://www.scaleway.com/ EU  
-https://www.linode.com/ US/EU/Asia  
-https://www.digitalocean.com/ US  
-https://www.vultr.com/ US  
-https://www.ovh.co.uk/ EU/Canada  
-https://www.hetzner.com/ Germany/US  
-https://www.time4vps.eu/ Lithuania.  
-Self-hosting: Any computer.  
-Free hosting: No. Not even heroku.  
-Kinda free: GCP, AWS have one year free micros.  
-
-## Sharding
-
-If your bot gets added to 2500 servers, discord won't let you start it without sharding. Sharding is basically a way of splitting up a discord bot into multiple processes to make it more efficient. Discord says you should enable sharding as soon as 2000 servers.
-
-**However**, I recommend you leave sharding off for bots in less than 1000 severs, and definitely for those in less than 500. All it will do is use extra ram for nothing, and add an overhead to any cross-shard operation.
-
-To use sharding, you launch the bot using `sharding.js` instead of `SkinPeek.js`... and that's it. The bot should automatically take care of the rest.
-
-You will see that every log message will have a number before it, this indicates the shard number that the log is coming from.
-
-### Multiqueue
-
-*(multiqueue is still in beta. at the moment it seems to not work under pressure. enable it if you're feeling ballsy, and keep an eye on it.)*
-
-One problem with sharding is that the auth queue doesn't work across shards. So if, on every shard, someone does /shop at the exact same time, the bot might get rate limited, and there's nothing it can do about it.
-
-Introducing, multiqueue. Multiqueue is a system where all auth operations are done on shard 0. This way, shard 0 can handle the login queue, and prevent the bot from getting rate limited.
 
 # Hope you enjoy using the bot! 😊
 
