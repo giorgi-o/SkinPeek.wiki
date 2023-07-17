@@ -30,7 +30,6 @@ As to which VPS provider you should use, here is the list of recommendations fro
 • https://www.ovh.co.uk/ EU/Canada  
 • https://www.hetzner.com/ Germany/US  
 • Self-hosting: Any computer.  
-• Free hosting: Heroku dead 🦀  
 • Kinda free: GCP, AWS have one year free micros.  
 
 
@@ -115,11 +114,12 @@ First, I need to explain cron syntax.
 Cron comes from Unix-like OSs (Linux, Mac & others). It's a way of making a task repeat regularly. So for example, if you wanted to do something every day at 2:15PM, or every 45 minutes, or every 3 hours but only on the 5th day of the month, you would use cron. And cron syntax is a simple way of describing when/how often you want your task to run.
 
 The bot uses cron for anything it needs to do repeatly, for example:
-- check for alerts (every day at 00:10 GMT)
+- check for alerts (every day 10 seconds after midnight UTC)
 - check for valorant updates (every 15mins)
 - update the user-agent to bypass Cloudflare firewall (every 15mins)
-- send the bot logs to a discord text channel (every 10s)
-and anything else I may add later on.  
+- send the bot logs to a discord text channel (every 10s) 
+- and anything else I may add later on.  
+
 If you want to change when/how often these happen, you should understand how cron syntax works.
 
 There are many cron tutorials online. However, if you're not familiar with cron, you can probably just google `cron every day at 2PM` or whatever you want. And you can use [crontab.guru](https://crontab.guru/) to double check your expressions.
@@ -153,7 +153,7 @@ If you use `/shop`, the bot will first look for the emoji in the server where th
 * `refreshSkins`: Cron syntax describing when to check for alerts.
 
 This one is in UTC. It's the only one though, the other cron syntaxes will work using your local timezone.
-By default the bot checks at 15 seconds after midnight UTC.
+By default the bot checks at 10 seconds after midnight UTC.
 
 * `checkGameVersion`: How often to check for a Valorant update. By default, it's every 15 minutes.
 * `updateUserAgent`: How often to check for a new Riot Client user-agent, helps prevent cloudflare error 1020 (see below). Every 15mins by default.
@@ -179,7 +179,7 @@ Imagine someone uses the bot only a couple of times, and then doesn't delete the
 * `rateLimitCap`: Don't wait for a rate limit to expire for longer than this. Defaults to 10 minutes.
 
 If too many accounts try to authenticate in a short amount of time, Riot will rate limit the bot's IP address. This means that no one can authenticate for a little while.  
-I don't know how many requests per minute it takes to get rate limited, and Riot will only sometimes tell the bot how long the rate limit lasts.  
+The exact amount of requests per minute it takes to get rate limited seems to dynamically change according to the load on Riot's servers. Additionally, Riot will only sometimes tell the bot how long the rate limit lasts.  
 When there's no info on how long the bot is blocked for, the bot will wait 60 seconds by default. That's what `rateLimitBackoff` is for.  
 Sometimes, Riot servers will tell the bot that it's rate limited for an hour, but silently unblocks the bot sooner than that. So by default, if the bot is told to wait more than 10 minutes, it will actually only wait 10 minutes. That's what `rateLimitCap` is for.  
 If you find yourself getting rate limited a lot, try turning on the auth queue.  
@@ -235,14 +235,14 @@ If you still get rate limited with the auth queue on, try increasing the seconds
 
 ## Cloudflare error 403/1020
 
-Last we heard, Riot had a problem with many people trying to crack Riot accounts. These prople do this by getting a list of passwords that got leaked from another website, and trying all those usernames/passwords on riotgames.com, hoping that people reused the same password on multiple websites.
+Last we heard, Riot had a problem with many people trying to crack Riot accounts. These people do this by getting a list of passwords that got leaked from another website, and trying all those usernames/passwords on riotgames.com, hoping that people reused the same password on multiple websites.
 
 So, they implemented a Cloudflare firewall to try and stop these account crackers by preventing them from logging in if Riot thinks that they are an account cracker. If Riot thinks that someone is not logging in from the official website or the Riot client, it will send them Cloudflare error 1020.
 
 So far, the valorant third-party community has managed to somewhat escape the dreaded error 1020, but every now and then they update their firewall, and we need to find a new way of bypassing it.
 
 So if you get 1020'd, here's what you can do:
-* Riot are known to ban IPs from popular VPS hosting providers (e.g. Hetzner). If the bot works on your home computer but not on your VPS, the IP has probably been banned.
+* Riot are known to ban IPs from some popular VPS hosting providers (e.g. Hetzner). If the bot works on your home computer but not on your VPS, the IP has probably been blacklisted.
 * Restart the bot. The bot now automatically tries to fetch the latest user-agent when starting up, and refreshes it every 15 minutes.
 * Update the bot. If you haven't updated in a while, now's the time. I probably already fixed it in the latest update.
 * Wait for an update. If everyone is affected, you can be sure that the community is hard at work trying to find another bypass.
