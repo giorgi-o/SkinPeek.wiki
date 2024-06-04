@@ -9,8 +9,7 @@ The truth is that the bot is quite optimised, so it doesn't use many resources i
 
 As to which VPS provider you should use, here is the list of recommendations from both the discord.js and discord.py servers:
 
-> **Discord.js list of affordable hosting providers:**  
-Affordable hosting providers:  
+> **Discord.js** - List of affordable hosting providers:  
 • [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD  
 • [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
 • [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
@@ -23,7 +22,7 @@ Affordable hosting providers:
 • [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students  
 • [Google Cloud](https://cloud.google.com/free) free tier
 
-> **Discord.py:** Need to run your bot 24/7? Get a cheap VPS.  
+> **Discord.py** - Need to run your bot 24/7? Get a cheap VPS.  
 • https://www.scaleway.com/ EU  
 • https://www.time4vps.eu/ Lithuania.  
 • https://www.digitalocean.com/ US  
@@ -45,7 +44,7 @@ You should first set the `ownerId` in `config.json` to your discord ID, otherwis
 - a guild (any message in that guild)  
 
 You can also put multiple IDs separated by a comma if you want multiple admins, for example: `123456789,987654321`.  
-**Note:** Your user ID looks something like `316978243716775947`. It is **not** your `username#1234`. Look it up if you're confused.
+**Note:** Your user ID looks something like `316978243716775947`. It is **not** your `@username`. Look it up if you're confused.
 
 Admin commands are used by sending a message that starts with `@bot !`, for example `@bot !config`, in any channel that the bot can see.
 With Discord recently changing message content to become a privileged intent, the bot can only receive messages that it is tagged in. So even if you enabled "message content" in the dev panel, you will need to @mention your bot before every admin command.
