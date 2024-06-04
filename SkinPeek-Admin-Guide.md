@@ -10,17 +10,17 @@ The truth is that the bot is quite optimised, so it doesn't use many resources i
 As to which VPS provider you should use, here is the list of recommendations from both the discord.js and discord.py servers:
 
 > **Discord.js list of affordable hosting providers:**  
-Affordable hosting providers:
-• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD
-• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD
-• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD
-• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD
-• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD
-• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD
-• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively
-• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD
-• [GitHub education](https://education.github.com/pack) Free credit and other offers for students
-• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students
+Affordable hosting providers:  
+• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD  
+• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
+• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
+• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD  
+• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD  
+• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD  
+• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively  
+• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD  
+• [GitHub education](https://education.github.com/pack) Free credit and other offers for students  
+• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students  
 • [Google Cloud](https://cloud.google.com/free) free tier
 
 > **Discord.py:** Need to run your bot 24/7? Get a cheap VPS.  
