@@ -4,11 +4,12 @@ The short answer is **no, you won't get banned for using SkinPeek** or any other
 
 -------
 
-To be clear, Riot could easily implement a SkinPeek detection algorithm if they wanted to (their aimbot detection algorithm is already 100x more complex). But it makes no sense for them to do so. Yes, SkinPeek is _technically_ against ToS, which bans "any third party application". But in my mind, that is only written in there for a few reasons:
+To be clear, Riot could easily implement a SkinPeek detection algorithm if they wanted to (their aimbot detection algorithm is already 100x more complex). But it makes no sense for them to do so. Yes, SkinPeek is _technically_ against their Terms of Service, which forbids "any third party application". But in my mind, that is only written in there for a few reasons:
 
 - So that they don't get sued for banning people that use actually harmful programs (e.g. instalocking bots)
 - To discourage people from going around and installing random Valorant programs all over the internet
 - So that if a program dev messes up and, say, leaks everyone's passwords online, Riot can say "it's against ToS guys, not our responsibility!"
+- Going AFK, boosting, and saying your real name, are also _technically_ against ToS. Remember, it's a legal document to avoid them getting sued.
 
 But as for actively seeking out anyone using a store checker and banning them, that doesn't make sense for them to do. They know full well these are programs written by hobby devs in their spare time for fun (no one's making money off SkinPeek). Both the users and the devs are just passionate Valorant players, it would be stupid to suddenly ban them.
 
