@@ -1,10 +1,14 @@
-That's an excellent question! This is quite a long post, so TLDR at the bottom.
+That's an excellent question! The short answer is **no, you won't get banned for using SkinPeek** or any other store checker. I can say that with very high certainty.
 
-The short answer is **no, you won't get banned for using SkinPeek** or any other store checker. I can say that with very high certainty. I have no way of knowing how many total SkinPeek users there are, but I would say ~150k is a conservative estimate - at its peak, Ministral (public SkinPeek instance) had 71k by itself.  And yet, no one has been banned for using SkinPeek so far. I and many, many others have been using it daily for years with no problems whatsoever.
+I have no way of knowing how many total SkinPeek users there are, but I would say ~150k is a conservative estimate: at its peak, Ministral (public SkinPeek instance) had 71k by itself. And yet, no one has been banned for using SkinPeek. Many, many people (including myself) have been using it daily for years with no problems whatsoever.
+
+This is quite a long post, so TLDR at the bottom.
 
 -------
 
-To be clear, Riot could easily implement a SkinPeek detection algorithm if they wanted to (their aimbot detection algorithm is already 100x more complex). But it makes no sense for them to do so. Yes, SkinPeek is _technically_ against their Terms of Service, which forbids "any third party application". But in my mind, that is only written in there for a few reasons:
+To be clear, Riot could easily implement a SkinPeek detection algorithm if they wanted to (their aimbot detection algorithm is already 100x more complex). But it makes no sense for them to do so, and here's why.
+
+If you read Riot's Terms of Service, you'll see that it forbids "any third party application", which is why some people think store checkers are banned. But in my mind, that is only written in there for a few reasons:
 
 - So that they don't get sued for banning people that use actually harmful programs (e.g. instalocking bots)
 - To discourage people from going around and installing random Valorant programs all over the internet
@@ -14,7 +18,7 @@ But as for actively seeking out anyone using a store checker and banning them, t
 
 Plus in the case of SkinPeek specifically, think about it: the people checking their store on their phone are often skin enthusiasts, who typically spend the most money on skins. Banning _them_ would be outright stupid.
 
-If one day Riot decided they wanted people to stop using SkinPeek and other programs... well first they would just change the API and cause SkinPeek to stop working - no one uses it anymore, no ban needed. Or, back when they wanted people to stop using vRY and WAIUA, what they did was post a [tweet](https://twitter.com/PlayVALORANT/status/1539728676815642624) telling people to stop using them.
+Let's imagine one day Riot decided they wanted people to stop using SkinPeek and other programs... well first they would just change the API and cause SkinPeek to stop working - no one uses it anymore, no ban needed. Or, back when they wanted people to stop using vRY and WAIUA, what they did was post a [tweet](https://twitter.com/PlayVALORANT/status/1539728676815642624) telling people to stop using them.
 
 And in the case of vRY and WAIUA, they were programs that let you bypass streamer mode (among other things), i.e. actively degrading other people's experience. What's the worst you can do with a shop checker bot? Buy more skins than your friends?
 
@@ -24,7 +28,7 @@ So Riot aren't going to ban anyone for using SkinPeek. However for full transpar
 
 Since this happened so infrequently, I always assumed it was just that their account got hacked, and the hacker used an aimbot on their account. I just told them to contact support and didn't think much more of it. That was until [Mistral](https://x.com/mistralwz), the awesome guy hosting Ministral and my partner on SkinPeek development, was the next person to get the banhammer.
 
-I know for a fact he would never even think use a game hack, so... is SkinPeek to blame? Was it **hosting** it or **using** it that got him banned? Turns out, it was neither! After being stonewalled by Riot Support 3 times, he managed to get in touch with a Riot dev who told him it was a false positive... -_-
+I know for a fact he would never even *think* about using a game hack, so... is SkinPeek to blame? Was it **hosting** it or **using** it that got him banned? Turns out, it was neither! After being stonewalled by Riot Support 3 times, he managed to get in touch with a Riot dev who told him it was a false positive... -_-
 
 But relevant to this discussion was that he gave that Riot dev a list of everything he had installed on his PC that might have caused the ban, including AtlasOS, Deceive, and SkinPeek. The dev assured him that none of these programs caused the ban, and he could keep using them 👍
 
