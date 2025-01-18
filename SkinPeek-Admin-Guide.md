@@ -1,25 +1,26 @@
 This is a more-or-less complete overview of all the tricks, features and useful info for hosting the bot.
 
-
 ## Which VPS should I use?
 
-If you want the bot to run 24/7, you might want to host it on a VPS. But which one?
+If you want the bot to run 24/7, you might want to host it on a Virtual Private Server (VPS). It's basically a server in a datacenter somewhere that you rent for a small monthly price (although free-ish ones exist). I recommend looking up guides online if you are unsure how to get one up and running.
+
+But which VPS should you use?
 
 The truth is that the bot is quite optimised, so it doesn't use many resources if it's not used by many people. As a rule of thumb, it only needs ~30MB of RAM to start up, and then about ~125MB for every 1k servers it's in. That means that you can't really go wrong with any VPS. It comes down to which hosting company you trust the most, and has the most features.
 
-As to which VPS provider you should use, here is the list of recommendations from both the discord.js and discord.py servers:
+If you want somewhere to start, here is the list of recommendations from both the discord.js and discord.py servers:
 
 > **Discord.js** - List of affordable hosting providers:  
-• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD  
-• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
-• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD  
-• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD  
-• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD  
-• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD  
-• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively  
-• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD  
-• [GitHub education](https://education.github.com/pack) Free credit and other offers for students  
-• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students  
+• [OVH](https://www.ovh.com/us/vps/) Starting at $3.35/mo for 1 core, 2GB RAM, 20GB SSD
+• [DigitalOcean](https://www.digitalocean.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD
+• [Linode](https://www.linode.com/) Starting at $5/mo for 1 core, 1GB RAM, 25GB SSD
+• [Vultr](https://www.vultr.com/) Starting at $2.50/mo for 1 core, 512MB RAM, 10GB SSD
+• [AWS Lightsail](https://amazonlightsail.com/) Starting at $3.50/mo (first month free) for 1 core, 512MB RAM, 20GB SSD
+• [Time4VPS](https://www.time4vps.eu/) Starting at €3.99/month for 1 core, 2GB RAM, 20GB SSD
+• [VIRMACH](https://virmach.com/) Full Windows and Linux Desktop VPS starting at $7/mo and $1/mo respectively
+• [Netcup](https://www.netcup.eu/) Starting at €2.62/mo for 1 core, 2GB RAM, 20GB SSD
+• [GitHub education](https://education.github.com/pack) Free credit and other offers for students
+• [Microsoft students](https://azure.microsoft.com/en-us/free/students/) Free credit for students
 • [Google Cloud](https://cloud.google.com/free) free tier
 
 > **Discord.py** - Need to run your bot 24/7? Get a cheap VPS.  
