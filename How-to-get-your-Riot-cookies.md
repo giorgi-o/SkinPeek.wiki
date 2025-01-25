@@ -33,7 +33,7 @@ Then:
 
 Those are your cookies, you can use them with the `/cookies` command.
 
-## Solutions for the following common errors when logging in via cookies *(thanks neqless!)*
+## Common errors when logging in via cookies *(thanks neqless!)*
 
 ### `An error occurred! Please try again later.` on auth.riotgames.com
 This error is normal and does not pose a problem.  
