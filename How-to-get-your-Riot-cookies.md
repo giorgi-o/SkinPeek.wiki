@@ -49,3 +49,6 @@ Then press Enter.
 ### `There was an error trying to do that! I blame Riot. undefined`
 Reload the auth.riotgames.com page and copy the cookie again.  
 Sometimes the cookie is either longer or shorter than it’s supposed to be.
+
+### `Invalid username or password!`
+Make sure you are copying the cookies from <ins>auth</ins>.riotgames.com, not <ins>account</ins>.riotgames.com! Take a look at step 2 above.
