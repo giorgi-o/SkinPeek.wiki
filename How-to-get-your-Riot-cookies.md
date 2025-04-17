@@ -1,6 +1,6 @@
 
 
-If you wish to log in without sending your password, either because you log in using Google/Facebook/Apple, or you simply  don't want to risk it, you can login with your cookies instead, as that's all the bot needs to fetch your daily shop.  
+If you wish to log in without sending your password, either because you log in using Google/Facebook/Apple, or you simply don't want to risk it, you can login with your cookies instead, as that's all the bot needs to fetch your daily shop.  
 
 Cookies also use an alternate auth flow, so if /login doesn't work for some reason, try see if /cookies works instead.
 
@@ -10,9 +10,9 @@ Overall, be careful what you do with them.
 
 ## How to get your Riot cookies
 
-This guide uses Chrome, but should work on any browser that has some form of devtools (except Firefox, because it doesn't show your whole cookies if they are too long).
+This guide uses Chrome, but should also work Edge/Opera. Firefox doesn't work, because it doesn't show your whole cookies if they are too long.
 
-First, go to [account.riotgames.com](https://account.riotgames.com/) and make sure you are logged in.
+First, go to [account.riotgames.com](https://account.riotgames.com/) and make sure you are logged in. Also make sure you ticked _Remember me_ when you logged in, otherwise it will log you out of the bot after 24h!
 
 Then:
 
